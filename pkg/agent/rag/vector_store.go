@@ -18,7 +18,7 @@ type MemoryChunk struct {
 	ConversationID string    `gorm:"type:text;not null;index"`
 	Content        string    `gorm:"type:text;not null"`
 	Summary        string    `gorm:"type:text;not null"`
-	Embedding      string    `gorm:"type:vector(1536)"`
+	Embedding      string    `gorm:"type:vector"`
 	CreatedAt      time.Time `gorm:"autoCreateTime"`
 	RoundNumber    int       `gorm:"not null"`
 }

@@ -41,7 +41,7 @@ func NewSQLStore(cfg DBConfig) (*SQLStore, error) {
 	if err != nil {
 		return nil, err
 	}
-	err = db.AutoMigrate(&model.User{}, &model.Conversation{}, &model.ChatMessage{}, &model.KVData{}, &model.Skill{}, &model.McpServer{})
+	err = db.AutoMigrate(&model.User{}, &model.Conversation{}, &model.ChatMessage{}, &model.KVData{}, &model.Skill{}, &model.McpServer{}, &model.LLMConfig{})
 	if err != nil {
 		return nil, err
 	}

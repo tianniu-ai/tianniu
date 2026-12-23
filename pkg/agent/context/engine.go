@@ -132,6 +132,12 @@ func (c *Engine) FlushMemory(ctx context.Context) error {
 	return nil
 }
 
+func (c *Engine) SetContextWindow(window int) {
+	if window > 0 {
+		c.contextWindow = window
+	}
+}
+
 func (c *Engine) GetContextUsage() float64 {
 	if c.contextWindow <= 0 {
 		return 0

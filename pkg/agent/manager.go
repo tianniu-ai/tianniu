@@ -1,12 +1,12 @@
 package agent
 
 import (
+	"errors"
+	"strings"
 	"sync"
 
-	"github.com/openai/openai-go/v3"
 	log "github.com/sirupsen/logrus"
 	"github.com/tianniu-ai/tianniu/pkg/agent/context"
-	"github.com/tianniu-ai/tianniu/pkg/agent/llm"
 	"github.com/tianniu-ai/tianniu/pkg/agent/mcp"
 	"github.com/tianniu-ai/tianniu/pkg/agent/memory"
 	skill2 "github.com/tianniu-ai/tianniu/pkg/agent/skill"
@@ -17,8 +17,6 @@ import (
 
 type Manager struct {
 	repo         *repository.SQLStore
-	modelConf    shared.ModelConfig
-	client       openai.Client
 	tools        []tool.Tool
 	systemPrompt string
 	mcpClients   []*mcp.Client
@@ -32,7 +30,6 @@ type Manager struct {
 
 func NewManager(
 	repo *repository.SQLStore,
-	modelConf shared.ModelConfig,
 	systemPrompt string,
 	tools []tool.Tool,
 	mcpClients []*mcp.Client,
@@ -41,8 +38,6 @@ func NewManager(
 	skillManager *skill2.Manager) *Manager {
 	manger := &Manager{
 		repo:         repo,
-		modelConf:    modelConf,
-		client:       llm.NewLLMClient(modelConf),
 		tools:        tools,
 		systemPrompt: systemPrompt,
 		mcpClients:   mcpClients,
@@ -54,26 +49,57 @@ func NewManager(
 	return manger
 }
 
-func (m *Manager) GetAgent(userId, conversationId string) *Agent {
+func (m *Manager) GetAgent(userId, conversationId string) (*Agent, error) {
+	modelConf, err := m.ResolveModelConfig(userId)
+	if err != nil {
+		return nil, err
+	}
+
 	m.RLock()
 	agent, ok := m.agents[conversationId]
-	if ok {
-		m.RUnlock()
-		return agent
-	}
 	m.RUnlock()
+	if ok {
+		agent.SetModelConfig(modelConf)
+		return agent, nil
+	}
 
 	m.Lock()
 	defer m.Unlock()
+
+	if agent, ok := m.agents[conversationId]; ok {
+		agent.SetModelConfig(modelConf)
+		return agent, nil
+	}
 
 	engine := context.NewContextEngine(m.memory, userId, conversationId, m.policies, m.repo)
 
 	skillTools := m.loadSkillTools(userId)
 
-	agent = NewAgent(m.modelConf, m.systemPrompt, m.tools, skillTools, m.mcpClients, engine)
+	agent = NewAgent(modelConf, m.systemPrompt, m.tools, skillTools, m.mcpClients, engine)
 	m.agents[conversationId] = agent
 
-	return agent
+	return agent, nil
+}
+
+// ErrNoActiveModelConfig is returned when the user has no active, complete
+// model configuration yet.
+var ErrNoActiveModelConfig = errors.New("no active model configured")
+
+// ResolveModelConfig returns the active model config for a user. It returns
+// ErrNoActiveModelConfig when the user has not configured and activated a model.
+func (m *Manager) ResolveModelConfig(userId string) (shared.ModelConfig, error) {
+	if m.repo != nil {
+		if cfg, err := m.repo.GetActiveLLMConfig(userId); err == nil && cfg != nil &&
+			strings.TrimSpace(cfg.BaseURL) != "" && strings.TrimSpace(cfg.Model) != "" {
+			return shared.ModelConfig{
+				BaseURL:       cfg.BaseURL,
+				ApiKey:        cfg.APIKey,
+				Model:         cfg.Model,
+				ContextWindow: cfg.ContextWindow,
+			}, nil
+		}
+	}
+	return shared.ModelConfig{}, ErrNoActiveModelConfig
 }
 
 func (m *Manager) loadSkillTools(userId string) []tool.Tool {

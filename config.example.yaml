@@ -10,17 +10,6 @@ database:
   # For MySQL: "user:password@tcp(localhost:3306)/dbname?charset=utf8mb4&parseTime=True&loc=Local"
   dsn: "test.db"
 
-llm_providers:
-  front_model:
-    base_url: "https://api.openai.com/v1"
-    model: "gpt-5.2"
-    api_key: "sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-    context_window: 200000
-  back_model:
-    base_url: "https://api.openai.com/v1"
-    model: "gpt-5.2"
-    api_key: "sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-    context_window: 200000
 bash_tool:
   timeout_seconds: 30
   max_output_kb: 64
@@ -29,7 +18,7 @@ bash_tool:
   allow_dangerous: false
 
 long_term_memory:
-  enabled: false
+  enabled: true                      # 启用长期记忆
   vector_db:
     host: "localhost"
     port: 5432
@@ -38,14 +27,14 @@ long_term_memory:
     database: "tianniu_memory"
     dimension: 1536
   embedding_service:
-    api_key: "your-embedding-api-key"
-    base_url: "https://api.example.com"
-    model: "embedding-model"
-    dimensions: 1536
+    api_key: "your-embedding-api-key" #  https://cloud.siliconflow.cn/me/account/ak
+    base_url: "https://api.siliconflow.cn/v1"
+    model: "BAAI/bge-m3"
+    dimensions: 0        
   rerank_service:
-    api_key: "your-rerank-api-key"
-    base_url: "https://api.example.com"
-    model: "rerank-model"
+    api_key: "your-rerank-api-key" #  https://cloud.siliconflow.cn/me/account/ak
+    base_url: "https://api.siliconflow.cn/v1"
+    model: "BAAI/bge-reranker-v2-m3"
   strategy:
     quick_save_rounds: 5
     regular_save_rounds: 10

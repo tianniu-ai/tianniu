@@ -60,6 +60,13 @@ func (s *Server) setupRouter(g *gin.Engine) {
 	protected.POST("/conversation/:conversation_id/message", s.createMessage)
 	protected.GET("/conversation/:conversation_id/message", s.listMessages)
 
+	// Model config routes
+	protected.GET("/models", s.listModelConfigs)
+	protected.POST("/models", s.createModelConfig)
+	protected.PUT("/models/:id", s.updateModelConfig)
+	protected.DELETE("/models/:id", s.deleteModelConfig)
+	protected.POST("/models/:id/activate", s.activateModelConfig)
+
 	// Skill routes
 	if s.skillAPI != nil {
 		s.skillAPI.RegisterRoutes(protected)

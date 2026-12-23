@@ -69,6 +69,16 @@ func (a *Agent) Model() string {
 	return a.model
 }
 
+// SetModelConfig updates the model and client used by subsequent runs without
+// recreating the agent, preserving in-memory context state.
+func (a *Agent) SetModelConfig(modelConf shared.ModelConfig) {
+	a.model = modelConf.Model
+	a.client = llm.NewLLMClient(modelConf)
+	if modelConf.ContextWindow > 0 {
+		a.contextEngine.SetContextWindow(modelConf.ContextWindow)
+	}
+}
+
 func (a *Agent) findTool(toolName string) (tool.Tool, bool) {
 	t, ok := a.nativeTools[toolName]
 	if ok {

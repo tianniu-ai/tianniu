@@ -227,7 +227,10 @@ func (s *Service) CreateMessage(ctx context.Context, conversationID string, req 
 		}
 	}()
 
-	agent := s.mgr.GetAgent(req.UserID, conversationID)
+	agent, err := s.mgr.GetAgent(req.UserID, conversationID)
+	if err != nil {
+		return err
+	}
 
 	// TODO: ParentMessageID is not used yet.
 

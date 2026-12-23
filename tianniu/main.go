@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"os"
 	"os/signal"
+	"strconv"
 	"syscall"
 
 	"github.com/jinzhu/configor"
@@ -138,7 +139,7 @@ func initSkillManager(db *repository.SQLStore) (*skill2.Manager, error) {
 	return skillManager, nil
 }
 
-func initLongTermMemory(config shared.LongTermMemoryConfig, backModel shared.ModelConfig) *memory.LongTermMemoryManager {
+func initLongTermMemory(config shared.LongTermMemoryConfig, backModel shared.ModelConfig) memory.LongTermMemoryProvider {
 	if !config.Enabled {
 		log.Info("Long-term memory is disabled")
 		return nil
@@ -147,6 +148,12 @@ func initLongTermMemory(config shared.LongTermMemoryConfig, backModel shared.Mod
 	log.Info("Initializing long-term memory system...")
 
 	vectorDBConfig := config.VectorDB
+	vectorDBConfig.Host = getEnvOrDefault("PGVECTOR_HOST", vectorDBConfig.Host, "localhost")
+	vectorDBConfig.Port = getEnvOrDefaultInt("PGVECTOR_PORT", vectorDBConfig.Port, 5432)
+	vectorDBConfig.User = getEnvOrDefault("PGVECTOR_USER", vectorDBConfig.User, "postgres")
+	vectorDBConfig.Password = getEnvOrDefault("PGVECTOR_PASSWORD", vectorDBConfig.Password, "postgres")
+	vectorDBConfig.Database = getEnvOrDefault("PGVECTOR_DATABASE", vectorDBConfig.Database, "tianniu_memory")
+
 	vectorStore, err := rag.NewPGVectorStore(rag.Config{
 		Host:      vectorDBConfig.Host,
 		Port:      vectorDBConfig.Port,
@@ -204,6 +211,19 @@ func getEnvOrDefault(envKey, configValue, defaultValue string) string {
 	return defaultValue
 }
 
+func getEnvOrDefaultInt(envKey string, configValue, defaultValue int) int {
+	if envValue := os.Getenv(envKey); envValue != "" {
+		if v, err := strconv.Atoi(envValue); err == nil {
+			return v
+		}
+		log.Warnf("Invalid %s value %q, falling back to default", envKey, envValue)
+	}
+	if configValue != 0 {
+		return configValue
+	}
+	return defaultValue
+}
+
 func waitForShutdown() {
 	signalChan := make(chan os.Signal, 1)
 	signal.Notify(signalChan, syscall.SIGINT, syscall.SIGTERM)
@@ -242,7 +262,6 @@ func main() {
 
 	mgr := agent.NewManager(
 		db,
-		config.LLMProviders.FrontModel,
 		agent.SystemPrompt,
 		[]tool.Tool{tool.NewBashTool(config.BashTool)},
 		mcpClients,
