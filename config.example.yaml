@@ -1,4 +1,4 @@
-server_address: ":8080"
+server_address: ":8006"
 
 # Database configuration
 # Supported types: sqlite, postgres, mysql

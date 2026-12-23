@@ -1,5 +1,7 @@
 # TianNiu API Reference
 
+[English](api_reference.md) | [中文](api_reference.zh-CN.md)
+
 ## Base URL
 
 All API endpoints are prefixed with `/api`.
@@ -474,7 +476,7 @@ The API is versioned via the URL path. Current version is v1:
 For real-time communication, use the WebSocket endpoint:
 
 ```
-ws://localhost:8080/api/ws
+ws://localhost:8006/api/ws
 ```
 
 ### WebSocket Message Types
@@ -489,7 +491,7 @@ ws://localhost:8080/api/ws
 ### Example WebSocket Usage
 
 ```javascript
-const ws = new WebSocket('ws://localhost:8080/api/ws');
+const ws = new WebSocket('ws://localhost:8006/api/ws');
 
 ws.onopen = () => {
     ws.send(JSON.stringify({

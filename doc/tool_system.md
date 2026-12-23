@@ -1,5 +1,7 @@
 # TianNiu Backend System Design - Tool System
 
+[English](tool_system.md) | [中文](tool_system.zh-CN.md)
+
 ## 1. Overview
 
 ### 1.1 Purpose

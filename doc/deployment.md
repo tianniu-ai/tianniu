@@ -1,5 +1,7 @@
 # TianNiu Backend System Design - Deployment
 
+[English](deployment.md) | [中文](deployment.zh-CN.md)
+
 ## 1. Overview
 
 ### 1.1 Deployment Architecture
@@ -55,7 +57,7 @@ WORKDIR /app
 COPY --from=builder /app/tianniu .
 COPY --from=builder /app/config ./config
 
-EXPOSE 8080
+EXPOSE 8006
 
 CMD ["./tianniu"]
 ```
@@ -69,7 +71,7 @@ services:
   tianniu:
     build: .
     ports:
-      - "8080:8080"
+      - "8006:8006"
     environment:
       - DATABASE_URL=postgres://admin:password@postgres:5432/tianniu
       - REDIS_URL=redis://redis:6379/0
@@ -147,7 +149,7 @@ spec:
       - name: tianniu
         image: tianniu:latest
         ports:
-        - containerPort: 8080
+        - containerPort: 8006
         env:
         - name: DATABASE_URL
           valueFrom:
@@ -174,13 +176,13 @@ spec:
         livenessProbe:
           httpGet:
             path: /health
-            port: 8080
+            port: 8006
           initialDelaySeconds: 30
           periodSeconds: 10
         readinessProbe:
           httpGet:
             path: /health
-            port: 8080
+            port: 8006
           initialDelaySeconds: 10
           periodSeconds: 5
 ```
@@ -197,7 +199,7 @@ spec:
     app: tianniu
   ports:
   - port: 80
-    targetPort: 8080
+    targetPort: 8006
   type: ClusterIP
 ```
 
@@ -432,7 +434,7 @@ spec:
     matchLabels:
       app: tianniu
   endpoints:
-  - port: 8080
+  - port: 8006
     path: /metrics
     interval: 30s
 ```
@@ -549,7 +551,7 @@ kubectl exec -it postgres-0 -- psql -U admin -d tianniu -f /tmp/backup_20240101.
 
 ```yaml
 server:
-  address: ":8080"
+  address: ":8006"
   debug: true
 
 database:
@@ -565,7 +567,7 @@ llm_providers:
 
 ```yaml
 server:
-  address: ":8080"
+  address: ":8006"
   debug: false
   timeout: 30s
 
@@ -601,7 +603,7 @@ spec:
         cidr: 10.0.0.0/8
     ports:
     - protocol: TCP
-      port: 8080
+      port: 8006
   egress:
   - to:
     - podSelector:

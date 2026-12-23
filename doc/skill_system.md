@@ -1,5 +1,7 @@
 # TianNiu Backend System Design - Skill System
 
+[English](skill_system.md) | [中文](skill_system.zh-CN.md)
+
 ## 1. Overview
 
 ### 1.1 Purpose

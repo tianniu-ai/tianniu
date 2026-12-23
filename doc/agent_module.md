@@ -1,5 +1,7 @@
 # TianNiu Backend System Design - Agent Module
 
+[English](agent_module.md) | [中文](agent_module.zh-CN.md)
+
 ## 1. Agent Manager
 
 ### 1.1 Responsibilities

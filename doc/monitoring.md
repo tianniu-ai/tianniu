@@ -1,5 +1,7 @@
 # TianNiu Backend System Design - Monitoring & Observability
 
+[English](monitoring.md) | [中文](monitoring.zh-CN.md)
+
 ## 1. Overview
 
 ### 1.1 Monitoring Strategy
@@ -402,7 +404,7 @@ func healthHandler(w http.ResponseWriter, r *http.Request) {
 livenessProbe:
   httpGet:
     path: /health
-    port: 8080
+    port: 8006
   initialDelaySeconds: 30
   periodSeconds: 10
   timeoutSeconds: 5
@@ -410,7 +412,7 @@ livenessProbe:
 readinessProbe:
   httpGet:
     path: /health
-    port: 8080
+    port: 8006
   initialDelaySeconds: 10
   periodSeconds: 5
   timeoutSeconds: 5

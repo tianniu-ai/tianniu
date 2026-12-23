@@ -19,7 +19,7 @@ RUN npm install -g @modelcontextprotocol/server-filesystem @upstash/context7-mcp
 
 COPY --from=builder /server /app/server
 
-EXPOSE 8080
+EXPOSE 8006
 
 ENV GIN_MODE=release
 

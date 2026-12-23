@@ -1,5 +1,7 @@
 # TianNiu Backend System Design - Database Design
 
+[English](database_design.md) | [中文](database_design.zh-CN.md)
+
 ## 1. Overview
 
 ### 1.1 Database Components

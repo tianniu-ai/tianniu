@@ -1,5 +1,7 @@
 # TianNiu Documentation
 
+[English](README.md) | [中文](README.zh-CN.md)
+
 Welcome to the TianNiu documentation repository. This directory contains comprehensive documentation for the TianNiu AI chat agent backend system.
 
 ## 📖 Documentation Overview
@@ -68,4 +70,4 @@ When adding new documentation files:
 ---
 
 *TianNiu Documentation*
-EOF 
+EOF

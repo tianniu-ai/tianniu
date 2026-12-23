@@ -1,5 +1,7 @@
 # TianNiu Backend System Design - Architecture
 
+[English](architecture.md) | [中文](architecture.zh-CN.md)
+
 ## 1. High-Level Architecture
 
 ### 1.1 System Architecture

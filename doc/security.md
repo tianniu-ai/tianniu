@@ -1,5 +1,7 @@
 # TianNiu Backend System Design - Security
 
+[English](security.md) | [中文](security.zh-CN.md)
+
 ## 1. Overview
 
 ### 1.1 Security Principles

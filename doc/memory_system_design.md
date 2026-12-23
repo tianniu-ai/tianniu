@@ -1,5 +1,7 @@
 # Memory System Design Document
 
+[English](memory_system_design.md) | [中文](memory_system_design.zh-CN.md)
+
 ## 1. Overview
 
 ### 1.1 Purpose
@@ -26,11 +28,11 @@ The Memory System is a core component of the TianNiu AI Agent that provides mult
 │                                                                         │
 │  ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────────┐  │
 │  │ WorkingMemory   │    │ ShortTermMemory │    │ LongTermMemory      │  │
-│  │ (当前对话上下文)  │    │  (用户偏好/会话)   │    │  (对话摘要/语义检索) │  │
+│  │ (Current ctx)    │    │ (User prefs)    │    │ (Summary/search)    │  │
 │  ├─────────────────┤    ├─────────────────┤    ├─────────────────────┤  │
-│  │ • 内存存储       │    │ • 数据库存储     │    │ • 向量数据库存储    │  │
-│  │ • 实时更新       │    │ • 批量缓冲(30s)  │    │ • 混合策略触发     │  │
-│  │ • 最多100条消息  │    │ • 消息过滤       │    │ • 最多50条缓冲     │  │
+│  │ • In-memory      │    │ • DB storage    │    │ • Vector DB         │  │
+│  │ • Real-time      │    │ • Batch (30s)   │    │ • Hybrid trigger    │  │
+│  │ • Max 100 msgs   │    │ • Filtering     │    │ • Max 50 buffer     │  │
 │  └─────────────────┘    └─────────────────┘    └─────────────────────┘  │
 │                                                                         │
 └─────────────────────────────────────────────────────────────────────────┘

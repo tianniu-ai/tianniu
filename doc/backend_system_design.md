@@ -1,5 +1,7 @@
 # TianNiu Backend System Design Document
 
+[English](backend_system_design.md) | [中文](backend_system_design.zh-CN.md)
+
 ## 1. System Overview
 
 ### 1.1 Purpose
@@ -449,7 +451,7 @@ Response:
 
 ```yaml
 server:
-  address: ":8080"
+  address: ":8006"
   timeout: 30s
 
 database:
@@ -522,7 +524,7 @@ services:
   tianniu:
     image: tianniu:latest
     ports:
-      - "8080:8080"
+      - "8006:8006"
     environment:
       - FRONT_MODEL_API_KEY=${FRONT_MODEL_API_KEY}
       - DATABASE_URL=postgres://admin:password@postgres:5432/tianniu
@@ -583,7 +585,7 @@ spec:
       - name: tianniu
         image: tianniu:latest
         ports:
-        - containerPort: 8080
+        - containerPort: 8006
         env:
         - name: FRONT_MODEL_API_KEY
           valueFrom:

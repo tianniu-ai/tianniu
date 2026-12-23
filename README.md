@@ -1,5 +1,7 @@
 # TianNiu
 
+[English](README.md) | [中文](README.zh-CN.md)
+
 > A lightweight AI chat agent backend built with Go, featuring streaming message processing, tool calls, MCP integration, and multi-level memory management.
 
 [![Go Version](https://img.shields.io/badge/go-1.26.4-blue)](https://go.dev/)
@@ -86,7 +88,7 @@ Edit `config.yaml` with your LLM provider and database settings.
 go run ./tianniu/main.go
 ```
 
-The server runs on `http://localhost:8080`.
+The server runs on `http://localhost:8006`.
 
 ### Environment Variables
 
@@ -254,7 +256,7 @@ go build -o tianniu ./tianniu/main.go
 ### Docker
 ```bash
 docker build -t tianniu .
-docker run -p 8080:8080 tianniu
+docker run -p 8006:8006 tianniu
 ```
 
 ## 🤝 Contributing

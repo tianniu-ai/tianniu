@@ -1,5 +1,7 @@
 # TianNiu Backend System Design - API Design
 
+[English](api_design.md) | [中文](api_design.zh-CN.md)
+
 ## 1. Overview
 
 ### 1.1 API Structure

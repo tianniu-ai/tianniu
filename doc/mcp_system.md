@@ -1,5 +1,7 @@
 # TianNiu Backend System Design - MCP System
 
+[English](mcp_system.md) | [中文](mcp_system.zh-CN.md)
+
 ## 1. Overview
 
 ### 1.1 Purpose
